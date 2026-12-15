@@ -25,7 +25,8 @@ function draw(f){ctx.fillStyle="#f8f5ed";ctx.fillRect(0,0,1080,1920);ctx.save();
 ctx.fillStyle="#a5af98";ctx.font="160px Georgia, serif";ctx.fillText("“",540,570);
 let size=79,lines;do{ctx.font=size+"px Georgia, serif";lines=wrap(f.texto,860);if(lines.length*size*1.35<=620)break;size-=2}while(size>42);const spacing=size*1.35;ctx.fillStyle="#43543d";for(let i=0;i<lines.length;i++)ctx.fillText(lines[i],540,945+(i-(lines.length-1)/2)*spacing);
 ctx.strokeStyle="#a5af98";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(475,1320);ctx.lineTo(605,1320);ctx.stroke();ctx.fillStyle="#607259";ctx.font="600 30px system-ui,sans-serif";ctx.fillText(f.tema.toLocaleUpperCase("pt-PT"),540,1390);
-ctx.font="italic 40px Georgia, serif";ctx.fillText("Um momento para mim.",540,1610);canvas.setAttribute("aria-label",f.texto);document.getElementById("quote").textContent=f.texto}
+ctx.font="italic 30px Georgia, serif";ctx.fillStyle="#607259";ctx.fillText(f.autor || "Autor desconhecido",540,1455);
+ctx.font="italic 40px Georgia, serif";ctx.fillText("Um momento para mim.",540,1610);canvas.setAttribute("aria-label",f.texto+" — "+(f.autor || "Autor desconhecido"));document.getElementById("quote").textContent=f.texto+" — "+(f.autor || "Autor desconhecido")}
 function atualizar(forcar=false){const dia=diaLisboa();if(forcar||dia!==diaAtual){diaAtual=dia;atual=selecionar(dia);draw(atual)}}
 atualizar(true);setInterval(()=>atualizar(),1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)atualizar()});window.addEventListener("pageshow",e=>{if(e.persisted)atualizar(true)});
 const share=document.getElementById("share"),status=document.getElementById("status");
